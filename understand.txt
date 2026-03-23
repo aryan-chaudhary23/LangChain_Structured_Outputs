@@ -1,0 +1,38 @@
+now in out sentiment with typedict we see we never explicitly mentioned anything just made two headings
+ie. summary and sentiment and invoked the model and got the output right away but what is actually happenening
+is behind the scenes a promt is generated first by langchain saying sum like:
+"You are an AI assistant that extracts structured insights from text. Given a product review, extract: 
+- Summary: A brief overview of the main points. 
+- Sentiment: Overall tone of the review (positive, neutral, negative). Return the response in JSON format."
+
+Anotation added as sometimes model ko sirf summary dekh ke samjh na aaye what it has to do so ham ek line 
+attach kar dete hain via annotation unko batane ke liye ki what it has to do
+
+Optional used as name suggests when if something present put otherwise dont put.
+Literals give options ie. jo unke anadar likha hai wahi output ho sakta bas
+
+Now here problem is our LLM might make a mistake like we told in Anotation ki if 3 star se kam rating mark it
+not good but it might flag 4 star rating too as typedict is just a format no validation is done for that
+we use Pydantic
+
+Now remember whenever we are directly dealing with pydantic objects we deal them like oops objects ie.
+to feth something we do student.age and so on to use student['age'] convert to dictionary or other forms
+Now model called in the same way as before just now we used pydantic instead of typedict
+
+Another way is using json schema it is used when we are working with multiple programming languages as
+json is universal schema and can be understood by all programming languages but remember the output we get 
+after invoking model from this way gives us a python dictionary
+
+Use TypedDict if:
+You only need type hints (basic structure enforcement).
+You don’t need validation (e.g., checking numbers are positive).
+You trust the LLM to return correct data.
+
+Use Pydantic if:
+You need data validation (e.g., sentiment must be "positive", "neutral", or "negative").
+You need default values if the LLM misses fields.
+You want automatic type conversion (e.g., "100" → 100).
+
+Use JSON Schema if:
+You don’t want to import extra Python libraries (Pydantic).
+You need validation but don’t need Python objects.
